@@ -2,14 +2,16 @@ import os
 from PIL import Image, ImageDraw
 
 def test_labels(kitti_base_dir, file_name):
-    img = Image.open(os.path.join(kitti_base_dir+'images/', file_name + '.jpg'))
-    text_file = open(os.path.join(kitti_base_dir+'labels/', file_name + '.txt'), 'r')
+    img = Image.open(os.path.join(kitti_base_dir, 'images', file_name + '.jpg'))
     bbox = []
     category = []
-    for line in text_file:
-        features = line.split()
-        bbox.append([float(features[4]), float(features[5]), float(features[6]), float(features[7])])
-        category.append(features[0])
+    with open(os.path.join(kitti_base_dir, 'labels', file_name + '.txt'), 'r') as text_file:
+        for line in text_file:
+            features = line.split()
+            if len(features) < 8:
+                continue
+            bbox.append([float(features[4]), float(features[5]), float(features[6]), float(features[7])])
+            category.append(features[0])
     print("Bounding Box", bbox)
     print("Category:", category)
     i = 0
