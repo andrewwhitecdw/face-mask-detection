@@ -13,12 +13,12 @@ class kaggle2kitti():
         self.kitti_resize_dims = kitti_resize_dims
         try:
             os.makedirs(self.kitti_base_dir+'/train/images',mode=0o777)
-        except:
+        except FileExistsError:
             print("Directory Already Exists")
         self.kitti_images = os.path.join(self.kitti_base_dir, 'train/images')
         try:
             os.makedirs(self.kitti_base_dir+ '/train/labels',mode=0o777)
-        except:
+        except FileExistsError:
             print("Directory Already Exists")
         self.kitti_labels = os.path.join(self.kitti_base_dir, 'train/labels')
     def get_image_metafile(self, image_file):
