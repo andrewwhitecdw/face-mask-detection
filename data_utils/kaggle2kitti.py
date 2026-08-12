@@ -1,5 +1,5 @@
 from xml.etree import ElementTree
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 import os
 import numpy as np
 
