@@ -138,7 +138,7 @@ class mafa2kitti():
 
     def test_labels(self, file_name):
         img = Image.open(os.path.join(self.kitti_images, file_name + '.jpg'))
-        text_file = open(os .path.join(self.kitti_labels, file_name + '.txt'), 'r')
+        text_file = open(os.path.join(self.kitti_labels, file_name + '.txt'), 'r')
         features = []
         bbox = []
         category = []
