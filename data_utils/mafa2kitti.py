@@ -52,13 +52,11 @@ class mafa2kitti():
                 if (_category_id != 3 and _occulution_degree > 2) and (_count_mask < self.count_mask):
                     category_name = 'Mask'  # Faces with Mask
                     _count_mask += 1
-                    count = 0
                     categories.append(category_name)
                     bboxes.append(bbox)
                 elif (_category_id==3 and _occulution_degree<2) and (_count_no_mask < self.count_no_mask):
                     category_name = 'No-Mask'  # Faces with Mask
                     _count_no_mask += 1
-                    count = 0
                     categories.append(category_name)
                     bboxes.append(bbox)
             if bboxes:
