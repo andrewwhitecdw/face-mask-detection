@@ -69,13 +69,13 @@ class fddb2kitti():
         with open(os.path.join(self.kitti_labels, file_image + '.txt'), 'w') as label_file:
             for i in range(0, len(bboxes)):
                 resized_bbox = self.resize_bbox(img=img, bbox=bboxes[i], dims=self.kitti_resize_dims)
-                out_str = [category_names[i].replace(" ", "")
+                out_str = (category_names[i].replace(" ", "")
                            + ' ' + ' '.join(['0'] * 1)
                            + ' ' + ' '.join(['0'] * 2)
                            + ' ' + ' '.join([b for b in resized_bbox])
                            + ' ' + ' '.join(['0'] * 7)
-                           + '\n']
-                label_file.write(out_str[0])
+                           + '\n')
+                label_file.write(out_str)
 
     def resize_bbox(self, img, bbox, dims):
         img_w, img_h = img.size
