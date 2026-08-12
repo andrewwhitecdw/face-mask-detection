@@ -33,8 +33,8 @@ def main():
         # Kaggle Dataset Conversion
         # ----------------------------------------
         if args.train:
-            images_dir = os.path.join(kaggle_base_dir, 'images') #r'C:\Users\ameykulkarni\Downloads\527030_966454_bundle_archive\images'
-            labels_dir = os.path.join(kaggle_base_dir, 'labels') #r'C:\Users\ameykulkarni\Downloads\527030_966454_bundle_archive\labels'
+            images_dir = os.path.join(kaggle_base_dir, 'images')
+            labels_dir = os.path.join(kaggle_base_dir, 'labels')
             medical_mask2kitti = kaggle2kitti(images_dir=images_dir, labels_dir=labels_dir,
                                               category_limit=category_limit,
                                               kitti_base_dir=kitti_base_dir, kitti_resize_dims=kitti_resize_dims)
@@ -68,7 +68,7 @@ def main():
             total_no_masks += count_no_masks
             print("Total Mask Labelled:{} and No-Mask Labelled:{}".format(total_masks, total_no_masks))
             category_limit_mod = [category_limit[0]-total_masks, category_limit[1]-total_no_masks]
-            annotation_path = os.path.join(fddb_base_dir, 'FDDB-folds') #r'C:\Users\ameykulkarni\Downloads\FDDB-folds\FDDB-folds'
+            annotation_path = os.path.join(fddb_base_dir, 'FDDB-folds')
             kitti_label = fddb2kitti(annotation_path=annotation_path, fddb_base_dir=fddb_base_dir,
                                      kitti_base_dir=kitti_base_dir, kitti_resize_dims=kitti_resize_dims,
                                      category_limit=category_limit_mod)
